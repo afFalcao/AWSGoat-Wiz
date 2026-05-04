@@ -1,0 +1,22 @@
+import boto3
+import json
+import time
+import os
+
+session = boto3.Session()
+dynamodb = session.resource('dynamodb', region_name='eu-west-1')
+
+time.sleep(15)
+table_1 = dynamodb.Table('blog-users')
+db_file_json_1 = open('resources/dynamodb/blog-users.json')
+db_file_1 = json.loads(db_file_json_1.read())
+for db_item_1 in db_file_1:
+    table_1.put_item(Item=db_item_1)
+
+table_2 = dynamodb.Table('blog-posts')
+db_file_json_2 = open('resources/dynamodb/blog-posts.json')
+db_file_2 = json.loads(db_file_json_2.read())
+for db_item_2 in db_file_2:
+    table_2.put_item(Item=db_item_2)
+
+print("Items Updated")

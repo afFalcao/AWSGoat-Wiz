@@ -165,7 +165,9 @@ data "aws_iam_policy_document" "wiz_readonly_policy" {
       "dynamodb:List*",
       "ec2:Describe*",
       "ec2:Get*",
-      "ec2:CreateSnapshot*",
+      "ec2:CreateSnapshot",
+      "ec2:CreateTags",
+      "ec2:ModifySnapshotAttribute",
       "ecr:Describe*",
       "ecr:Get*",
       "ecr-public:Describe*",
@@ -293,13 +295,17 @@ data "aws_iam_policy_document" "wiz_readonly_policy" {
       "cleanrooms:List*",
       "codestar-notifications:List*",
       "wafv2:List*",
-      "frauddetector:GetDetectors*",
+      "frauddetector:GetDetectors",
       "dynamodb:Get*",
       "appstream:List*",
       "elasticmapreduce:List*",
       "bedrock-agentcore:List*",
       "macie2:List*",
-      "appstream:List*"
+      "appstream:ListTagsForResource",
+      "dynamodb:DescribeTable",
+      "dynamodb:Scan",
+      "kms:Decrypt",
+      "kms:CreateGrant"
     ]
     resources = ["*"]
   }

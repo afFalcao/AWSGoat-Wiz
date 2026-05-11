@@ -1,0 +1,4 @@
+user_id,name,email,phone,address
+u-1001,Ana Silva,ana.silva@example.test,+351910000001,Rua Exemplo 1 Porto
+u-1002,Bruno Costa,bruno.costa@example.test,+351910000002,Rua Exemplo 2 Porto
+u-1003,Carla Dias,carla.dias@example.test,+351910000003,Rua Exemplo 3 Porto

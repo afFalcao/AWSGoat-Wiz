@@ -3360,6 +3360,20 @@ resource "aws_s3_object" "upload_folder_dev_2" {
   depends_on   = [aws_s3_bucket.dev, null_resource.file_replacement_ec2_ip, aws_s3_bucket_acl.dev]
 }
 
+resource "aws_s3_object" "upload_mock_pii_dev" {
+  for_each     = fileset("./resources/s3/mock_pii/", "**")
+  bucket       = aws_s3_bucket.dev.bucket
+  key          = "mock_pii/${each.value}"
+  acl          = "public-read"
+  source       = "./resources/s3/mock_pii/${each.value}"
+  content_type = lookup(
+    local.content_type_map,
+    regex("\\.(?P<extension>[A-Za-z0-9]+)$", each.value).extension,
+    "application/octet-stream"
+  )
+  depends_on = [aws_s3_bucket.dev,aws_s3_bucket_acl.dev]
+}
+
 
 /* Creating a S3 Bucket for ec2-files upload. */
 resource "aws_s3_bucket" "bucket_temp" {

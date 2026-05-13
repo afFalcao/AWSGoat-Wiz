@@ -305,7 +305,8 @@ data "aws_iam_policy_document" "wiz_readonly_policy" {
       "dynamodb:DescribeTable",
       "dynamodb:Scan",
       "kms:Decrypt",
-      "kms:CreateGrant"
+      "kms:CreateGrant",
+      "ec2:DeleteSnapshot"
     ]
     resources = ["*"]
   }

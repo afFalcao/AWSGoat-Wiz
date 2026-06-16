@@ -32,31 +32,38 @@ provider "wiz" {
 # Variables
 ############################
 variable "aws_region" {
-  type = string
+  type        = string
+  description = "AWS region"
 }
 
 variable "wiz_url" {
-  type = string
+  type        = string
+  description = "Wiz API URL"
+  sensitive   = true
 }
 
 variable "wiz_auth_client_id" {
-  type = string
+  type        = string
+  description = "Wiz service account client ID"
+  sensitive   = true
 }
 
 variable "wiz_auth_client_secret" {
-  type      = string
-  sensitive = true
+  type        = string
+  description = "Wiz service account client secret"
+  sensitive   = true
 }
 
 variable "wiz_aws_account_id" {
   type        = string
   description = "Wiz AWS Account ID (principal that assumes the role)"
+  sensitive   = true
 }
 
 variable "wiz_external_id" {
   type        = string
-  sensitive   = true
   description = "External ID / nonce used in the trust policy"
+  sensitive   = true
 }
 
 ############################
@@ -325,8 +332,6 @@ resource "aws_iam_role_policy_attachment" "wiz_attach" {
 ############################
 # Wiz-side: AWS Connector
 ############################
-data "aws_caller_identity" "current" {}
-
 resource "wiz_connector_aws" "aws_connector" {
   name = local.wiz_connector_name
 
